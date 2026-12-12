@@ -1,785 +1,838 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3DPKZ228Q"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-J3DPKZ228Q');
-    </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3DPKZ228Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J3DPKZ228Q');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM Works | Robotics &amp; Engineering Workshops</title>
+<meta name="description" content="STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across the GTA. Weekly workshops for students ages 8 to 18, led by TMU engineering students. Book a six-week series or a year-long program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --pale:#eef6fd;
+    --pale-2:#e0eefb;
+    --pale-3:#cfe7fa;
+    --sky:#38bdf8;
+    --blue:#1e90ff;
+    --blue-deep:#0b6bcb;
+    --ink:#0e2a47;
+    --muted:#4d6a86;
+    --line:#d7e9f8;
+    --radius:18px;
+    --shadow:0 18px 45px rgba(11,107,203,.12);
+    --shadow-sm:0 8px 24px rgba(11,107,203,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:var(--blue-deep);}
+  section{padding:5.5rem 5%;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--pale);border:1px solid var(--line);color:var(--blue-deep);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .9rem;border-radius:999px;}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);}
+  .section-title{font-size:2.6rem;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:1rem 0 .75rem;}
+  .section-sub{color:var(--muted);font-size:1.08rem;max-width:720px;}
+  .center{text-align:center;}
+  .center .section-sub{margin:0 auto;}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STEM Works | Robotics & Engineering Programs</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s;}
+  header.scrolled{box-shadow:0 6px 24px rgba(11,107,203,.10);}
+  .header-in{max-width:1200px;margin:0 auto;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);}
+  .logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;flex-shrink:0;}
+  .logo-text{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;line-height:1;}
+  .logo-text span{color:var(--blue-deep);}
+  .logo-tag{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  nav.main{display:flex;align-items:center;gap:1.9rem;}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem;transition:color .2s;}
+  nav.main a:hover{color:var(--blue-deep);}
+  .btn{display:inline-block;padding:.85rem 1.8rem;background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;font-weight:600;font-size:1rem;border-radius:12px;text-decoration:none;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(11,107,203,.25);}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(11,107,203,.32);}
+  .btn.ghost{background:var(--white);color:var(--blue-deep);border:2px solid var(--pale-3);box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--sky);}
+  .btn.small{padding:.65rem 1.35rem;font-size:.95rem;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.4rem;}
+  .nav-toggle span{display:block;width:26px;height:3px;background:var(--ink);border-radius:3px;margin:5px 0;transition:.25s;}
 
-    <style>
-        html {
-            font-size: 25px;
-        }
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:5rem 5% 4.5rem;background:
+    linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px),
+    linear-gradient(180deg,var(--pale) 0%,var(--white) 100%);
+    background-size:44px 44px,44px 44px,100% 100%;}
+  .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;}
+  .hero h1{font-size:3.6rem;font-weight:800;line-height:1.08;letter-spacing:-1px;margin:1.2rem 0 1.1rem;}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--blue-deep),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p.lead{color:var(--muted);font-size:1.15rem;max-width:560px;}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 2.2rem;}
+  .trust-row{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;color:var(--muted);font-size:.92rem;font-weight:500;}
+  .trust-row strong{color:var(--ink);font-weight:600;}
+  .hero-img{position:relative;}
+  .hero-img .frame{border-radius:24px;overflow:hidden;border:6px solid var(--white);box-shadow:var(--shadow);aspect-ratio:4/3;}
+  .hero-img .frame img{width:100%;height:100%;object-fit:cover;}
+  .hero-img::before{content:"";position:absolute;inset:-22px auto auto -22px;width:150px;height:150px;border-radius:50%;background:var(--pale-2);z-index:-1;}
+  .hero-img::after{content:"";position:absolute;inset:auto -18px -18px auto;width:110px;height:110px;border-radius:28px;background:var(--pale-3);z-index:-1;transform:rotate(12deg);}
+  .chip{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:.7rem 1rem;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:.55rem;}
+  .chip small{display:block;font-weight:500;color:var(--muted);font-size:.75rem;}
+  .chip .dot{width:34px;height:34px;border-radius:10px;background:var(--pale);display:grid;place-items:center;color:var(--blue-deep);flex-shrink:0;}
+  .chip.c1{top:22px;left:-26px;}
+  .chip.c2{bottom:26px;right:-20px;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+  /* ---------- Stats ---------- */
+  .stats{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.6rem 5%;}
+  .stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+  .stat .num{font-size:2.5rem;font-weight:800;color:var(--blue-deep);letter-spacing:-.5px;line-height:1;}
+  .stat .lbl{color:var(--muted);font-weight:500;margin-top:.45rem;font-size:.98rem;}
 
-        :root {
-            --blue: #1e90ff;
-            --dark: #0f172a;
-            --dark-grey: #1e293b;
-            --light: #f8fafc;
-            --accent: #38bdf8;
-        }
+  /* ---------- Workshop options ---------- */
+  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+  .option-card{background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;}
+  .option-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .option-card.featured{border:2px solid var(--sky);}
+  .option-img{position:relative;aspect-ratio:16/8;overflow:hidden;}
+  .option-img img{width:100%;height:100%;object-fit:cover;}
+  .badge{position:absolute;top:16px;left:16px;background:var(--blue-deep);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.4rem .85rem;border-radius:999px;}
+  .badge.light{background:var(--white);color:var(--blue-deep);}
+  .option-body{padding:2rem;display:flex;flex-direction:column;flex:1;}
+  .option-body h3{font-size:1.6rem;font-weight:700;letter-spacing:-.3px;margin-bottom:.6rem;}
+  .option-body>p{color:var(--muted);margin-bottom:1.3rem;}
+  .feat{list-style:none;margin-bottom:1.5rem;display:grid;gap:.65rem;}
+  .feat li{display:flex;gap:.65rem;align-items:flex-start;font-size:1rem;}
+  .feat li svg{flex-shrink:0;margin-top:3px;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.7rem;}
+  .meta{background:var(--pale);border:1px solid var(--line);color:var(--ink);font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;}
+  .option-body .btn{margin-top:auto;text-align:center;}
+  .best-for{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem;}
+  .best-for strong{color:var(--ink);}
 
-        body {
-            background: linear-gradient(180deg, var(--dark), #020617);
-            color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+  /* ---------- Skills strip ---------- */
+  .skills{margin-top:3.2rem;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:2.2rem;}
+  .skills h3{font-size:1.35rem;font-weight:700;margin-bottom:.5rem;}
+  .skills p{color:var(--muted);max-width:760px;}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;}
+  .skill-chips span{background:var(--white);border:1px solid var(--pale-3);color:var(--blue-deep);font-weight:600;font-size:.9rem;padding:.5rem 1rem;border-radius:999px;}
 
-        canvas#grid {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
+  /* ---------- Semesters ---------- */
+  #semesters{background:linear-gradient(180deg,var(--white),var(--pale));}
+  .timeline{margin:3rem 0 2.4rem;}
+  .tl-bar{display:grid;grid-template-columns:4fr 6fr 2fr;gap:6px;}
+  .tl-seg{border-radius:14px;padding:1rem 1.1rem;color:#fff;position:relative;overflow:hidden;}
+  .tl-seg.fall{background:linear-gradient(135deg,var(--blue-deep),var(--blue));}
+  .tl-seg.winter{background:linear-gradient(135deg,var(--blue),var(--sky));}
+  .tl-seg.summer{background:linear-gradient(135deg,var(--sky),#7dd3fc);}
+  .tl-seg b{display:block;font-size:1.02rem;}
+  .tl-seg small{opacity:.92;font-weight:500;}
+  .tl-months{display:grid;grid-template-columns:repeat(12,1fr);margin-top:.55rem;color:var(--muted);font-size:.78rem;font-weight:600;text-align:center;}
+  .semester-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+  .semester-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow-sm);}
+  .semester-card .when{color:var(--blue-deep);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;}
+  .semester-card h3{font-size:1.3rem;font-weight:700;margin:.4rem 0 .6rem;}
+  .semester-card p{color:var(--muted);font-size:.99rem;}
+  .demo-callout{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--white);border:2px dashed var(--pale-3);border-radius:var(--radius);padding:1.6rem 1.9rem;}
+  .demo-callout p{color:var(--muted);max-width:680px;}
+  .demo-callout strong{color:var(--ink);}
 
-        header, section, footer, .modal {
-            position: relative;
-            z-index: 2;
-        }
+  /* ---------- Steps ---------- */
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem;}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm);position:relative;}
+  .step .n{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue-deep),var(--sky));color:#fff;font-weight:800;font-size:1.25rem;display:grid;place-items:center;margin-bottom:1.1rem;}
+  .step h3{font-size:1.22rem;font-weight:700;margin-bottom:.5rem;}
+  .step p{color:var(--muted);font-size:.99rem;}
 
-        header {
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(56,189,248,0.08);
-        }
+  /* ---------- Gallery ---------- */
+  #gallery{padding:5.5rem 0;overflow:hidden;background:var(--white);}
+  #gallery .head{padding:0 5%;max-width:1200px;margin:0 auto;}
+  .marquee{overflow:hidden;margin-top:2.6rem;}
+  .marquee + .marquee{margin-top:1.1rem;}
+  .track{display:flex;gap:1.1rem;width:max-content;animation:scrollLeft 55s linear infinite;padding:0 .55rem;}
+  .track.reverse{animation:scrollRight 55s linear infinite;}
+  .marquee:hover .track{animation-play-state:paused;}
+  .track figure{flex-shrink:0;width:460px;height:310px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+  .track img{width:100%;height:100%;object-fit:cover;}
+  @keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes scrollRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
 
-        header h1 {
-            color: var(--accent);
-            font-size: 2.9rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
+  /* ---------- About ---------- */
+  #about{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+  .about-img{border-radius:24px;overflow:hidden;border:6px solid var(--white);box-shadow:var(--shadow);aspect-ratio:4/3;}
+  .about-img img{width:100%;height:100%;object-fit:cover;}
+  .about-text p{color:var(--muted);margin-bottom:1.1rem;font-size:1.05rem;}
+  .about-text p strong{color:var(--ink);}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem;}
+  .pillar{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:center;}
+  .pillar b{color:var(--blue-deep);display:block;font-size:1.02rem;}
+  .pillar small{color:var(--muted);font-size:.85rem;}
 
-        nav a {
-            margin-left: 1.5rem;
-            color: rgba(248,250,252,0.75);
-            text-decoration: none;
-            font-weight: 400;
-            font-size: 1.2rem;
-            transition: color 0.25s;
-        }
+  /* ---------- Sponsors ---------- */
+  .sponsor-band{background:linear-gradient(135deg,var(--blue-deep),var(--blue) 60%,var(--sky));border-radius:26px;padding:3.2rem;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:2.5rem;align-items:center;box-shadow:var(--shadow);}
+  .sponsor-band h2{font-size:2.2rem;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:.9rem;}
+  .sponsor-band p{opacity:.95;font-size:1.05rem;margin-bottom:1rem;}
+  .sponsor-band .btn{background:#fff;color:var(--blue-deep);box-shadow:none;}
+  .sponsor-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:1.7rem;}
+  .sponsor-card .big{font-size:2.6rem;font-weight:800;line-height:1;}
+  .sponsor-card p{margin:.5rem 0 0;font-size:.98rem;}
 
-        nav a:hover { color: var(--accent); }
+  /* ---------- Booking ---------- */
+  #book{background:linear-gradient(180deg,var(--white),var(--pale));}
+  .book-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;margin-top:3rem;align-items:start;}
+  form.book{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:2.3rem;box-shadow:var(--shadow-sm);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+  .field{margin-bottom:1.1rem;}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem;}
+  .field input,.field select,.field textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;color:var(--ink);background:var(--white);transition:border-color .2s,box-shadow .2s;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px rgba(56,189,248,.18);}
+  .field textarea{resize:vertical;min-height:96px;}
+  form.book .btn{width:100%;padding:1rem;font-size:1.05rem;}
+  .form-note{color:var(--muted);font-size:.88rem;text-align:center;margin-top:.9rem;}
+  .contact-cards{display:grid;gap:1.1rem;}
+  .contact-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.6rem;box-shadow:var(--shadow-sm);display:flex;gap:1.1rem;align-items:flex-start;}
+  .contact-card .ic{width:48px;height:48px;border-radius:14px;background:var(--pale);display:grid;place-items:center;color:var(--blue-deep);flex-shrink:0;}
+  .contact-card h3{font-size:1.08rem;font-weight:700;margin-bottom:.25rem;}
+  .contact-card p{color:var(--muted);font-size:.96rem;}
+  .contact-card a{font-weight:600;text-decoration:none;}
+  .contact-card a:hover{text-decoration:underline;}
 
-        .hero {
-            padding: 6rem 5% 5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
+  /* ---------- FAQ ---------- */
+  .faq{max-width:840px;margin:3rem auto 0;display:grid;gap:.9rem;}
+  details{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.5rem;box-shadow:var(--shadow-sm);}
+  summary{font-weight:600;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--blue-deep);line-height:1;transition:transform .25s;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{color:var(--muted);margin-top:.8rem;}
 
-        .hero h2 {
-            font-size: 3.4rem;
-            font-weight: 700;
-            line-height: 1.15;
-            background: linear-gradient(90deg, var(--blue), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#c7dcee;padding:3.5rem 5% 2rem;}
+  .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;}
+  footer .logo-text{color:#fff;}
+  footer p{font-size:.95rem;margin-top:.9rem;max-width:380px;}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:1rem;}
+  footer ul{list-style:none;display:grid;gap:.55rem;}
+  footer a{color:#c7dcee;text-decoration:none;font-size:.96rem;}
+  footer a:hover{color:var(--sky);}
+  .footer-bottom{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(199,220,238,.18);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.88rem;}
 
-        .hero p {
-            margin: 1.5rem 0;
-            color: #94a3b8;
-            font-size: 1.1rem;
-        }
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .track{animation:none;}
+    html{scroll-behavior:auto;}
+  }
 
-        .hero-img-wrap {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(56,189,248,0.12);
-            aspect-ratio: 4/3;
-        }
-
-        .hero-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.85rem 1.8rem;
-            background: linear-gradient(135deg, var(--blue), var(--accent));
-            color: #000;
-            font-weight: 600;
-            font-size: 1.05rem;
-            border-radius: 10px;
-            text-decoration: none;
-            border: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(56,189,248,0.35);
-        }
-
-        section { padding: 5rem 5%; }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            color: var(--accent);
-            letter-spacing: -0.3px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: linear-gradient(160deg, rgba(30,41,59,0.9), rgba(2,6,23,0.95));
-            padding: 2rem 1.75rem;
-            border-radius: 16px;
-            border: 1px solid rgba(56,189,248,0.12);
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(56,189,248,0.3);
-            border-color: rgba(56,189,248,0.3);
-        }
-
-        .card h3 {
-            color: var(--blue);
-            margin-bottom: 0.75rem;
-            font-size: 1.25rem;
-        }
-
-        .card p {
-            color: #94a3b8;
-            font-size: 1.05rem;
-        }
-
-        #about {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .about-img-wrap {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(56,189,248,0.12);
-            aspect-ratio: 4/3;
-        }
-
-        .about-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        #about p {
-            color: #94a3b8;
-            font-size: 1.1rem;
-        }
-
-        .contact {
-            text-align: center;
-            background: linear-gradient(135deg, rgba(2,6,23,0.8), rgba(30,41,59,0.6));
-            border-top: 1px solid rgba(56,189,248,0.15);
-            border-bottom: 1px solid rgba(56,189,248,0.15);
-        }
-
-        .contact p {
-            color: #94a3b8;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            font-size: 1.1rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1.8rem;
-            font-size: 1rem;
-            color: #475569;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(4px);
-            overflow-y: auto;
-        }
-
-        .modal-content {
-            background: linear-gradient(160deg, #1e293b, #0f172a);
-            margin: 2% auto;
-            padding: 3rem;
-            border: 1px solid rgba(56,189,248,0.2);
-            width: 94%;
-            max-width: 1200px;
-            border-radius: 20px;
-            position: relative;
-        }
-
-        .modal-content.has-image {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .modal-img-wrap {
-            border-radius: 12px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .modal-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .modal-images {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .modal-images .modal-img-wrap {
-            aspect-ratio: 16/9;
-        }
-
-        .modal-text p {
-            color: #94a3b8;
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-            line-height: 1.7;
-        }
-
-        .modal-text p:last-child { margin-bottom: 0; }
-
-        .modal-text p strong { color: var(--accent); font-weight: 600; }
-
-        .modal-content.text-only {
-            max-width: 860px;
-            text-align: left;
-        }
-
-        .modal-content.text-only .text p {
-            color: #94a3b8;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
-
-        .modal-content.text-only .text a { color: var(--accent); }
-
-        .modal-content.center-text {
-            max-width: 600px;
-            text-align: center;
-        }
-
-        .modal-content.center-text .text p {
-            color: #94a3b8;
-            font-size: 1.05rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .modal-content.center-text .text a { color: var(--accent); }
-
-        .close-btn {
-            position: absolute;
-            top: 14px;
-            right: 18px;
-            color: rgba(56,189,248,0.7);
-            font-size: 26px;
-            cursor: pointer;
-            line-height: 1;
-            transition: color 0.2s;
-            z-index: 10;
-        }
-
-        .close-btn:hover { color: var(--accent); }
-
-        @media (max-width: 900px) {
-            header h1 { font-size: 3rem; }
-            nav a { font-size: 1.05rem; margin-left: 1rem; }
-            .hero { grid-template-columns: 1fr; padding: 4rem 5%; gap: 2.5rem; }
-            .hero h2 { font-size: 2.8rem; }
-            #about { grid-template-columns: 1fr; }
-            .modal-content.has-image { grid-template-columns: 1fr; }
-            .modal-content { padding: 2rem; margin: 3% auto; }
-        }
-
-        @media (max-width: 600px) {
-            html { font-size: 16px; }
-            header { padding: 1rem 4%; }
-            header h1 { font-size: 1.8rem; }
-            nav a { font-size: 0.95rem; margin-left: 0.75rem; }
-            .hero { padding: 3rem 4% 3rem; gap: 2rem; }
-            .hero h2 { font-size: 2.2rem; }
-            .section-title { font-size: 1.9rem; }
-            section { padding: 3.5rem 4%; }
-            .cards { grid-template-columns: 1fr; }
-            .modal-content { padding: 1.5rem; margin: 0; width: 100%; border-radius: 16px 16px 0 0; margin-top: 8%; }
-            .modal-content.has-image { grid-template-columns: 1fr; gap: 1.5rem; }
-            .modal-content.text-only,
-            .modal-content.center-text { max-width: 100%; }
-            .close-btn { font-size: 30px; top: 10px; right: 14px; }
-        }
-
-        @media (max-width: 400px) {
-            header h1 { font-size: 1.5rem; }
-            nav a { font-size: 0.85rem; margin-left: 0.5rem; }
-            .hero h2 { font-size: 1.85rem; }
-        }
-
-        @keyframes galleryScroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        @keyframes galleryScroll2 {
-            0%   { transform: translateX(-25%); }
-            100% { transform: translateX(-75%); }
-        }
-
-        #gallery-track-1,
-        #gallery-track-2 {
-            animation-play-state: running;
-        }
-
-        #gallery:hover #gallery-track-1,
-        #gallery:hover #gallery-track-2 {
-            animation-play-state: paused;
-        }
-
-        @media (max-width: 600px) {
-            #gallery .modal-img-wrap,
-            #gallery-track-1 > div,
-            #gallery-track-2 > div {
-                width: 260px !important;
-                height: 175px !important;
-            }
-        }
-    </style>
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:3rem;}
+    .hero h1{font-size:3rem;}
+    .options-grid,.about-grid,.book-grid,.sponsor-band{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .semester-grid,.steps-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .chip.c1{left:10px;}
+    .chip.c2{right:10px;}
+  }
+  @media (max-width:760px){
+    section{padding:4rem 5%;}
+    .section-title{font-size:2rem;}
+    .hero{padding:3.2rem 5% 3.5rem;}
+    .hero h1{font-size:2.45rem;}
+    nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:flex-start;gap:0;padding:.6rem 5% 1.2rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);}
+    nav.main.open{display:flex;}
+    nav.main a{padding:.7rem 0;width:100%;}
+    nav.main .btn{margin-top:.6rem;width:100%;text-align:center;}
+    .nav-toggle{display:block;}
+    .form-row{grid-template-columns:1fr;}
+    .tl-bar{grid-template-columns:1fr;}
+    .tl-months{display:none;}
+    .track figure{width:300px;height:205px;}
+    .pillars{grid-template-columns:1fr;}
+    .sponsor-band{padding:2.2rem;}
+    .footer-grid{grid-template-columns:1fr;}
+    .chip{display:none;}
+  }
+</style>
 </head>
-
 <body>
 
-<canvas id="grid"></canvas>
-
-<header>
-    <h1>STEM Works</h1>
-    <nav>
-        <a href="#about">About</a>
-        <a href="#program">Program</a>
-        <a href="#contact">Contact</a>
+<header id="siteHeader">
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="STEM Works home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.4" fill="#fff"/><circle cx="9" cy="13" r="1.3" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="#fff" stroke="none"/><path d="M9.5 16.5h5"/></svg>
+      </span>
+      <span>
+        <span class="logo-text">STEM <span>Works</span></span><br>
+        <span class="logo-tag">Robotics &amp; Engineering</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main" id="mainNav">
+      <a href="#workshops">Workshops</a>
+      <a href="#semesters">Semesters</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#sponsors">Sponsors</a>
+      <a class="btn small" href="#book" onclick="trackBookClick('header')">Book a workshop</a>
     </nav>
+  </div>
 </header>
 
-<section class="hero">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-grid">
     <div>
-        <h2>Building the Next Generation of Engineers</h2>
-        <p>Our programs are designed to introduce students to real-world engineering in a way that is engaging, hands-on, and fun. Through guided instruction and open-ended challenges, students learn how engineers think, design, and solve problems.</p>
-        <button class="btn" onclick="trackSignupClick(); openModal('joinModal');">Sign our interest form today!</button>
+      <span class="eyebrow">Science · Technology · Engineering · Mathematics</span>
+      <h1>Building the next generation of <span class="grad">engineers</span></h1>
+      <p class="lead">STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across the GTA. Led by TMU engineering students, our weekly workshops get students ages 8 to 18 building, programming, and testing real robots. We bring every kit, laptop, and material with us.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#book" onclick="trackBookClick('hero')">Book a workshop</a>
+        <a class="btn ghost" href="#workshops">See workshop options</a>
+      </div>
+      <div class="trust-row">
+        <span>Worked with</span>
+        <strong>TDSB</strong>
+        <strong>Toronto Public Library</strong>
+        <strong>WoodGreen</strong>
+        <strong>Enactus TMU</strong>
+      </div>
     </div>
-    <div class="hero-img-wrap">
-        <img src="333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png" alt="Students working on robotics">
+    <div class="hero-img">
+      <div class="frame"><img src="333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png" alt="Students working on robotics at a STEM Works workshop"></div>
+      <div class="chip c1">
+        <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span>500+ students<small>reached across the GTA</small></span>
+      </div>
+      <div class="chip c2">
+        <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <span>Weekly workshops<small>1 hour · up to 20 students</small></span>
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="gallery" style="padding: 4rem 0; overflow: hidden;">
-    <h2 class="section-title" style="padding: 0 5%; margin-bottom: 2rem;">Past Events</h2>
+<!-- ================= STATS ================= -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="num"><span data-count="500">0</span>+</div><div class="lbl">Students reached</div></div>
+    <div class="stat reveal"><div class="num">8–18</div><div class="lbl">Student ages</div></div>
+    <div class="stat reveal"><div class="num">20</div><div class="lbl">Max students per workshop</div></div>
+    <div class="stat reveal"><div class="num">100%</div><div class="lbl">Kits &amp; laptops included</div></div>
+  </div>
+</div>
 
-    <!-- ROW 1 — first 13 images -->
-    <div style="position: relative; width: 100%; overflow: hidden; margin-bottom: 1.2rem;">
-        <div id="gallery-track-1" style="display: flex; gap: 1.2rem; width: max-content; animation: galleryScroll 50s linear infinite;">
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 160310.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 160855.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 124731.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 141935.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-04-20 140752.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 144214.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 142113.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 161028.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 142200.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-04-20 140438.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="ChatGPT Image Jun 25, 2026, 02_40_50 PM.png" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 144030.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <!-- duplicate for seamless loop -->
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 160310.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 160855.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 124731.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 141935.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-04-20 140752.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 144214.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 142113.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-01-18 161028.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 142200.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-04-20 140438.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="ChatGPT Image Jun 25, 2026, 02_40_50 PM.png" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 144030.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-        </div>
+<!-- ================= WORKSHOP OPTIONS ================= -->
+<section id="workshops">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Workshop options</span>
+      <h2 class="section-title">Two ways to bring STEM Works to your students</h2>
+      <p class="section-sub">Pick a focused six-week build, or a full year of engineering. Both run weekly, in person at your school, library, or community space, and both include all kits, laptops, materials, and instructors.</p>
     </div>
 
-    <!-- ROW 2 — last 13 images, offset by -25% -->
-    <div style="position: relative; width: 100%; overflow: hidden;">
-        <div id="gallery-track-2" style="display: flex; gap: 1.2rem; width: max-content; animation: galleryScroll2 50s linear infinite;">
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160527.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160502.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160449.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160433.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160413.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160357.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160342.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160330.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160301.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160217.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160145.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160115.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160018.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <!-- duplicate for seamless loop -->
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160527.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160502.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160449.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160433.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160413.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160357.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160342.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160330.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160301.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160217.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160145.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160115.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-            <div style="flex-shrink:0; width: 520px; height: 350px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.15);"><img src="Screenshot 2026-06-25 160018.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="options-grid">
+      <article class="option-card reveal">
+        <div class="option-img">
+          <img src="Screenshot%202026-01-18%20160855.jpg" alt="Students competing with their robot in the six-week robotics series">
+          <span class="badge light">Best first run</span>
         </div>
+        <div class="option-body">
+          <h3>Six Week Robotics Workshop Series</h3>
+          <p>A focused six-week build. Students receive a game manual, form teams, and design, build, and program a robot for a final competition day, just like a real robotics season in miniature.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops for six weeks</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Team robotics challenge with a game manual</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wiring, electronics, coding, and 3D-printed parts</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Final competition day to close the series</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All kits, laptops, and materials included</li>
+          </ul>
+          <div class="meta-row">
+            <span class="meta">6 weeks</span><span class="meta">1 hour weekly</span><span class="meta">Up to 20 students</span><span class="meta">Ages 8–18</span>
+          </div>
+          <p class="best-for"><strong>Best for:</strong> trying the program, a term project, or an after-school club.</p>
+          <a class="btn" href="#book" data-program="Six Week Robotics Workshop Series" onclick="trackBookClick('six_week_card')">Book the six-week series</a>
+        </div>
+      </article>
+
+      <article class="option-card featured reveal">
+        <div class="option-img">
+          <img src="Screenshot%202026-01-18%20161028.jpg" alt="Students building an advanced robot in the year-long engineering series">
+          <span class="badge">Most popular</span>
+        </div>
+        <div class="option-body">
+          <h3>Year Long Engineering Workshop Series</h3>
+          <p>A full school year of engineering. Weekly workshops with a new project each month, growing from line-following robots to robotic arms and quadrupedal walking robots as skills build.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops across the school year</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A new engineering project every month</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Circuits, sensors, CAD, and 3D printing</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Competitions and showcases through the year</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All kits, laptops, and materials included</li>
+          </ul>
+          <div class="meta-row">
+            <span class="meta">Full school year</span><span class="meta">1 hour weekly</span><span class="meta">Up to 20 students</span><span class="meta">Ages 8–18</span>
+          </div>
+          <p class="best-for"><strong>Best for:</strong> robotics clubs, SHSM programs, and year-round STEM programming.</p>
+          <a class="btn" href="#book" data-program="Year Long Engineering Workshop Series" onclick="trackBookClick('year_long_card')">Book the year-long series</a>
+        </div>
+      </article>
     </div>
+
+    <div class="skills reveal">
+      <h3>What students build and learn</h3>
+      <p>Every workshop is hands-on. Students work with the same tools engineers use, microcontrollers, motors, sensors, circuits, wiring, and custom 3D-printed parts, and take projects from first sketch to a working robot they can test, break, and improve.</p>
+      <div class="skill-chips">
+        <span>Microcontrollers</span><span>Motors &amp; sensors</span><span>Circuits &amp; wiring</span><span>Coding</span><span>CAD &amp; 3D printing</span><span>Line-following robots</span><span>Robotic arms</span><span>Walking robots</span><span>Teamwork &amp; competition</span>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- ================= SEMESTERS ================= -->
+<section id="semesters">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Semester breakdown</span>
+      <h2 class="section-title">Runs on your school year</h2>
+      <p class="section-sub">Start with a six-week demo series any time, or book by semester. The year-long series flows across all three terms, with projects that grow as students do.</p>
+    </div>
+
+    <div class="timeline reveal" aria-hidden="true">
+      <div class="tl-bar">
+        <div class="tl-seg fall"><b>Fall semester</b><small>September – December</small></div>
+        <div class="tl-seg winter"><b>Winter / Spring semester</b><small>January – June</small></div>
+        <div class="tl-seg summer"><b>Summer</b><small>July – August</small></div>
+      </div>
+      <div class="tl-months"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+    </div>
+
+    <div class="semester-grid">
+      <article class="semester-card reveal">
+        <div class="when">September – December</div>
+        <h3>Fall semester</h3>
+        <p>Foundations first: circuits, wiring, and first robot builds. The perfect window to start a six-week demo series or launch a year-long program with your club or class.</p>
+      </article>
+      <article class="semester-card reveal">
+        <div class="when">January – June</div>
+        <h3>Winter / Spring semester</h3>
+        <p>Deeper projects each month, sensors, robotic arms, and walking robots, building toward competitions and end-of-year showcases. Our longest and most popular booking window.</p>
+      </article>
+      <article class="semester-card reveal">
+        <div class="when">July – August</div>
+        <h3>Summer</h3>
+        <p>Camp-style workshops and intensives for summer programs, camps, and community groups. A great way to keep students building through the break.</p>
+      </article>
+    </div>
+
+    <div class="demo-callout reveal">
+      <p><strong>Not sure yet?</strong> Start with a six-week demo series in any semester. If your students love it, roll straight into the year-long series without missing a beat.</p>
+      <a class="btn ghost" href="#book" data-program="Six Week Robotics Workshop Series" onclick="trackBookClick('demo_callout')">Start with a demo series</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW BOOKING WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Booking</span>
+      <h2 class="section-title">Booking is simple</h2>
+      <p class="section-sub">From first message to first workshop in three steps. We handle the kits, the curriculum, and the instructors.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="n">1</div>
+        <h3>Tell us about your group</h3>
+        <p>Fill in the booking form below with your school or organization, the series you are interested in, and the semester that works for you. It takes about two minutes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">2</div>
+        <h3>We plan it together</h3>
+        <p>We hop on a 15-minute call to pick the right series, day of the week, and start date for your students, and answer any questions about fit and funding.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">3</div>
+        <h3>We bring everything</h3>
+        <p>Our instructors arrive with kits, laptops, and materials and run the weekly workshops at your location. You bring the students, we bring the robots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="head reveal">
+    <span class="eyebrow">Past workshops</span>
+    <h2 class="section-title">Students building, testing, competing</h2>
+    <p class="section-sub">A look inside recent STEM Works workshops and events across the GTA.</p>
+  </div>
+  <div class="marquee"><div class="track" id="track1"></div></div>
+  <div class="marquee"><div class="track reverse" id="track2"></div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
 <section id="about">
-    <div class="about-img-wrap">
-        <img src="Screenshot 2026-01-18 160310.jpg" alt="STEM Works Students">
+  <div class="wrap about-grid">
+    <div class="about-img reveal"><img src="Screenshot%202026-01-18%20160310.jpg" alt="STEM Works students building robots together"></div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About STEM Works</span>
+      <h2 class="section-title">Engineering, learned by building</h2>
+      <p><strong>STEM Works</strong> is a nonprofit organization under TMU, run by university engineering students and operating under <a href="https://enactustmu.com" target="_blank" rel="noopener">Enactus TMU</a>. We believe the best way to learn engineering is by building real systems from start to finish.</p>
+      <p>Our workshops are developed and led by engineering students who understand both the technical depth and what it feels like to learn these concepts for the first time. Students are encouraged to experiment, ask questions, and learn from failure as part of the engineering process, building <strong>entrepreneurship, innovation, and agency</strong> along the way.</p>
+      <p>We have worked with schools, libraries, and community organizations including TDSB, Toronto Public Library, and WoodGreen, reaching more than 500 students so far.</p>
+      <div class="pillars">
+        <div class="pillar"><b>Entrepreneurship</b><small>Ideas into real products</small></div>
+        <div class="pillar"><b>Innovation</b><small>Design, test, improve</small></div>
+        <div class="pillar"><b>Agency</b><small>Students lead the build</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSORS ================= -->
+<section id="sponsors">
+  <div class="wrap">
+    <div class="sponsor-band reveal">
+      <div>
+        <h2>Sponsor a series, fund a classroom</h2>
+        <p>Schools keep telling us they want STEM Works but cannot fund it. Sponsors turn that demand into workshops that are already wanted, already planned, and ready to run.</p>
+        <p>Sponsorship is a charitable donation to TMU through Enactus TMU, with a tax receipt. Sponsors are recognized across our channels and invited to see workshops in action.</p>
+        <a class="btn" href="mailto:stemworks.toronto@gmail.com?subject=Sponsoring%20a%20STEM%20Works%20series" onclick="trackBookClick('sponsor')">Sponsor a series</a>
+      </div>
+      <div class="sponsor-card">
+        <div class="big">10 schools</div>
+        <p>have told us they want the program but do not have the funding. Your sponsorship puts a series in one of those classrooms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="book">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Book a workshop</span>
+      <h2 class="section-title">Bring STEM Works to your students</h2>
+      <p class="section-sub">Tell us about your group and we will reply to set up a 15-minute call. Prefer email or phone? Reach us directly using the cards beside the form.</p>
+    </div>
+
+    <div class="book-grid">
+      <form class="book reveal" id="bookingForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" placeholder="Jane Smith" required>
+          </div>
+          <div class="field">
+            <label for="fOrg">School / organization</label>
+            <input id="fOrg" name="org" type="text" placeholder="Example Collegiate Institute" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" placeholder="you@school.ca" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone (optional)</label>
+            <input id="fPhone" name="phone" type="tel" placeholder="416 555 0123">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fProgram">Workshop option</label>
+            <select id="fProgram" name="program">
+              <option>Six Week Robotics Workshop Series</option>
+              <option>Year Long Engineering Workshop Series</option>
+              <option>Not sure yet, help me choose</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSemester">Semester</label>
+            <select id="fSemester" name="semester">
+              <option>Fall (September – December)</option>
+              <option>Winter / Spring (January – June)</option>
+              <option>Summer (July – August)</option>
+              <option>Flexible / soonest available</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fSize">Group size</label>
+            <select id="fSize" name="size">
+              <option>Up to 10 students</option>
+              <option>11–20 students</option>
+              <option>More than 20 students</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fDay">Preferred day</label>
+            <select id="fDay" name="day">
+              <option>Flexible</option>
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fMsg">Anything else we should know?</label>
+          <textarea id="fMsg" name="message" placeholder="Ages of students, club or class, start date you have in mind, funding questions..."></textarea>
+        </div>
+        <button class="btn" type="submit">Send booking request</button>
+        <p class="form-note">This opens your email app with the details filled in, addressed to our team. We reply to set up a 15-minute call.</p>
+      </form>
+
+      <div class="contact-cards reveal">
+        <div class="contact-card">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <div>
+            <h3>Email us</h3>
+            <p><a href="mailto:stemworks.toronto@gmail.com">stemworks.toronto@gmail.com</a><br>For bookings, sponsorship, and partnerships.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div>
+            <h3>Call us</h3>
+            <p><a href="tel:4379815696">437-981-5696</a><br>Happy to talk through options for your group.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div>
+            <h3>Parents &amp; students</h3>
+            <p>Want STEM Works at your school or library? <a href="https://forms.gle/3txeFZxCSJS6Q9648" target="_blank" rel="noopener">Fill in our interest form</a> and we will keep you posted on locations and registration.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div>
+            <h3>Where we run</h3>
+            <p>In person at schools, libraries, and community organizations across the GTA. Based at TMU in downtown Toronto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Questions</span>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>What ages are the workshops for?</summary>
+        <p>Students ages 8 to 18. Activities and projects are adapted to the age group, from first circuits and simple robots for younger students to advanced builds like robotic arms and walking robots for older ones.</p>
+      </details>
+      <details>
+        <summary>How many students can join?</summary>
+        <p>Up to 20 students per workshop, working in small teams. Have a bigger group? Mention it in the booking form and we will talk through options.</p>
+      </details>
+      <details>
+        <summary>What do we need to provide?</summary>
+        <p>A room for the group is all we need. We bring the kits, laptops, materials, and instructors, and we set up and pack down each week.</p>
+      </details>
+      <details>
+        <summary>How long is each workshop?</summary>
+        <p>One hour, once a week. The six-week series runs for six weekly workshops and ends with a competition day. The year-long series runs weekly across the school year with a new project each month.</p>
+      </details>
+      <details>
+        <summary>When can we start?</summary>
+        <p>Any semester: Fall (September to December), Winter / Spring (January to June), or Summer (July to August). A six-week demo series can start any time of year.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>Pricing depends on the series and group size, and sponsored spots are available for groups that cannot fund the program. Book a call and we will walk through the options for your group.</p>
+      </details>
+      <details>
+        <summary>Can parents register a child directly?</summary>
+        <p>Our workshops run through schools, libraries, and community organizations. Fill in our <a href="https://forms.gle/3txeFZxCSJS6Q9648" target="_blank" rel="noopener">interest form</a> and we will let you know about locations and registration near you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.4" fill="#fff"/><circle cx="9" cy="13" r="1.3" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="#fff" stroke="none"/><path d="M9.5 16.5h5"/></svg>
+        </span>
+        <span class="logo-text">STEM <span style="color:var(--sky)">Works</span></span>
+      </a>
+      <p>A nonprofit organization under TMU, run by university engineering students and operating under Enactus TMU. Hands-on robotics and engineering workshops for students ages 8 to 18.</p>
     </div>
     <div>
-        <h2 class="section-title">About STEM Works</h2>
-        <p>At STEM Works, we believe that the best way to learn engineering is by building real systems from start to finish. Our workshops are developed and led by engineering students who understand both the technical depth and the challenges of learning complex concepts for the first time. We focus on creating an inclusive environment where students are encouraged to experiment, ask questions, and learn from failure as part of the engineering process.</p>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#workshops">Workshop options</a></li>
+        <li><a href="#semesters">Semester breakdown</a></li>
+        <li><a href="#gallery">Past workshops</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#sponsors">Sponsor a series</a></li>
+        <li><a href="#book">Book a workshop</a></li>
+      </ul>
     </div>
-</section>
-
-<section id="program">
-    <h2 class="section-title">Our Programs</h2>
-    <div class="cards">
-        <div class="card" onclick="openModal('program1Modal')">
-            <h3>Robotics Competition</h3>
-            <p>Design, build, and compete in a robotics challenge.</p>
-        </div>
-        <div class="card" onclick="openModal('program2Modal')">
-            <h3>Circuit Building</h3>
-            <p>Learn electronics from basic circuits to advanced systems.</p>
-        </div>
-        <div class="card" onclick="openModal('program3Modal')">
-            <h3>Advanced Robotics</h3>
-            <p>Build robotic cars, arms, and quadrupeds.</p>
-        </div>
-        <div class="card" onclick="openModal('program4Modal')">
-            <h3>3D Printing</h3>
-            <p>Design and manufacture using CAD and 3D printing.</p>
-        </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:stemworks.toronto@gmail.com">stemworks.toronto@gmail.com</a></li>
+        <li><a href="tel:4379815696">437-981-5696</a></li>
+        <li><a href="https://www.instagram.com/stemworks_official/" target="_blank" rel="noopener">Instagram @stemworks_official</a></li>
+        <li><a href="https://forms.gle/3txeFZxCSJS6Q9648" target="_blank" rel="noopener">Interest form</a></li>
+        <li><a href="https://enactustmu.com" target="_blank" rel="noopener">Enactus TMU</a></li>
+      </ul>
     </div>
-</section>
-
-<section id="contact" class="contact">
-    <h2 class="section-title">Get Involved</h2>
-    <p>We encourage parents, students, schools, and community partners to reach out with any questions or collaboration ideas. Whether you're interested in enrolling, hosting a program, or volunteering, we're happy to connect.</p>
-    <button class="btn" onclick="openModal('contactModal')">Contact STEM Works</button>
-</section>
-
-<footer>© 2026 STEM Works. All rights reserved.</footer>
-
-<!-- MODALS -->
-
-<div id="joinModal" class="modal">
-    <div class="modal-content text-only">
-        <span class="close-btn" onclick="closeModal('joinModal')">&times;</span>
-        <div class="text">
-            <p style="margin-bottom:1rem;"><a href="https://forms.gle/3txeFZxCSJS6Q9648" target="_blank" style="color:var(--accent); font-weight:600;">→ Open Interest Form</a></p>
-            <p>If you are interested in seeing STEM Works programs brought to schools, libraries, and local community centers, please complete our interest form. Your feedback helps us understand community demand and keeps you informed about future program opportunities, locations, and registration updates.</p>
-        </div>
-    </div>
-</div>
-
-<div id="program1Modal" class="modal">
-    <div class="modal-content has-image">
-        <span class="close-btn" onclick="closeModal('program1Modal')">&times;</span>
-
-        <div class="modal-images">
-
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-01-18 160855.jpg" alt="Robotics Competition">
-            </div>
-
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 124731.jpg" alt="Additional Program Image">
-            </div>
-
-            <!-- 🟦 NEW THIRD PLACEHOLDER IMAGE -->
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 141935.jpg" alt="Placeholder Image">
-            </div>
-
-        </div>
-
-        <div class="modal-text">
-            <p><strong>Robotics Competition Challenge (6 Weeks)</strong></p>
-            <p>This exciting 6-week program introduces students to robotics through a competitive team challenge. Students begin by receiving a <strong>game manual</strong> and rules for a custom robotics competition.</p>
-            <p>They work in teams to design, build, and program a robot to compete in challenges such as <strong>Capture the Flag</strong>, <strong>Sumo robots</strong>, <strong>Battle Bots</strong>, obstacle courses, and other strategic games.</p>
-            <p><strong>Skills Learned:</strong> Wiring, electronics integration, 3D modeling, 3D printing, mechanical assembly, teamwork, and problem-solving.</p>
-        </div>
-
-    </div>
-</div>
-
-<div id="program2Modal" class="modal">
-    <div class="modal-content has-image">
-        <span class="close-btn" onclick="closeModal('program2Modal')">&times;</span>
-
-        <!-- LEFT SIDE IMAGES (STACKED) -->
-        <div class="modal-images">
-
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-04-20 140752.jpg" alt="Circuit Building">
-            </div>
-
-            <!-- 🟦 SECOND IMAGE ADDED UNDERNEATH -->
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 144214.jpg" alt="Circuit Building Extra">
-            </div>
-
-            <!-- 🟦 SECOND IMAGE ADDED UNDERNEATH -->
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 142113.jpg" alt="Circuit Building Extra">
-            </div>
-
-        </div>
-
-        <!-- RIGHT SIDE TEXT (UNCHANGED) -->
-        <div class="modal-text">
-            <p><strong>Circuit Building & Electronics Fundamentals (6 Weeks)</strong></p>
-            <p>This hands-on program focuses on electrical systems, circuit design, and practical electronics skills. Students are guided each week through building circuits that increase in complexity.</p>
-            <p>The program begins with simple <strong>LED and button circuits</strong>, then progresses into <strong>transistors</strong>, <strong>ICs</strong>, sensors, and wireless control systems.</p>
-            <p><strong>Skills Learned:</strong> Breadboard connections, soldering, wiring conventions, battery safety, short-circuit prevention, troubleshooting and sensors.</p>
-        </div>
-
-    </div>
-</div>
-
-<div id="program3Modal" class="modal">
-    <div class="modal-content has-image">
-        <span class="close-btn" onclick="closeModal('program3Modal')">&times;</span>
-
-        <!-- LEFT SIDE: STACKED IMAGES -->
-        <div class="modal-images">
-
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-01-18 161028.jpg" alt="Advanced Robotics">
-            </div>
-
-            <!-- 🟦 SECOND IMAGE ADDED UNDERNEATH -->
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 142200.jpg" alt="Advanced Robotics Extra">
-            </div>
-
-        </div>
-
-        <!-- RIGHT SIDE TEXT (UNCHANGED) -->
-        <div class="modal-text">
-            <p><strong>Advanced Robotics Engineering Lab (8–12 Weeks)</strong></p>
-            <p>This advanced program takes students through increasingly complex robotic systems. Students begin by building a <strong>robotic car</strong>, then progress to a <strong>robotic arm</strong>, and finally a <strong>quadrupedal walking robot</strong>.</p>
-            <p><strong>Skills Learned:</strong> Circuit building, voltage regulation, trigonometric functions, inverse kinematics, CAD design, simulations, manufacturing and safe use of power tools.</p>
-        </div>
-
-    </div>
-</div>
-
-<div id="program4Modal" class="modal">
-    <div class="modal-content has-image">
-        <span class="close-btn" onclick="closeModal('program4Modal')">&times;</span>
-
-        <!-- LEFT SIDE: STACKED IMAGES -->
-        <div class="modal-images">
-
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-04-20 140438.jpg" alt="3D Printing">
-            </div>
-
-            <!-- 🟦 SECOND IMAGE ADDED UNDERNEATH -->
-            <div class="modal-img-wrap">
-                <img src="ChatGPT Image Jun 25, 2026, 02_40_50 PM.png" alt="3D Printing Extra">
-            </div>
-
-            <!-- 🟦 SECOND IMAGE ADDED UNDERNEATH -->
-            <div class="modal-img-wrap">
-                <img src="Screenshot 2026-06-25 144030.jpg" alt="Circuit Building Extra">
-            </div>
-
-        </div>
-
-        <!-- RIGHT SIDE TEXT (UNCHANGED) -->
-        <div class="modal-text">
-            <p><strong>3D Printing & Product Design Workshop (6 Weeks)</strong></p>
-            <p>This creative program teaches students how to bring ideas to life using <strong>OnShape</strong> and 3D printing technology.</p>
-            <p>Students learn to design 3D models, transform them into physical products, and understand printer setup, troubleshooting, and material behavior.</p>
-            <p><strong>Skills Learned:</strong> CAD modeling, printer operation, material science (PLA, ABS, TPU & PETG), printing overhangs, troubleshooting failed prints, and assembly.</p>
-        </div>
-
-    </div>
-</div>
-
-<div id="why1Modal" class="modal">
-    <div class="modal-content text-only">
-        <span class="close-btn" onclick="closeModal('why1Modal')">&times;</span>
-        <div class="text">
-            <p>Students gain exposure to industry-relevant tools and technologies used by professional engineers. By working with microcontrollers, motors, CAD software, and control systems, participants develop practical skills that prepare them for future academic and career opportunities in STEM fields.</p>
-        </div>
-    </div>
-</div>
-
-<div id="why2Modal" class="modal">
-    <div class="modal-content text-only">
-        <span class="close-btn" onclick="closeModal('why2Modal')">&times;</span>
-        <div class="text">
-            <p>Use real-world tools such as ESP32 microcontrollers, DC & Servo motors, CAD software (OnShape), and PS4 controllers to gain real engineering experiences.</p>
-        </div>
-    </div>
-</div>
-
-<div id="why3Modal" class="modal">
-    <div class="modal-content text-only">
-        <span class="close-btn" onclick="closeModal('why3Modal')">&times;</span>
-        <div class="text">
-            <p>Collaboration is a core part of engineering, and our program emphasizes teamwork at every stage. Students learn how to communicate ideas, divide responsibilities, and support one another under real project constraints. Friendly competition motivates students while reinforcing sportsmanship, leadership, and resilience.</p>
-        </div>
-    </div>
-</div>
-
-<div id="contactModal" class="modal">
-    <div class="modal-content center-text">
-        <span class="close-btn" onclick="closeModal('contactModal')">&times;</span>
-        <div class="text">
-            <p>Email us at:<br><a href="mailto:stemworks.toronto@gmail.com">stemworks.toronto@gmail.com</a></p>
-            <p style="margin-top:0.75rem;">Call us at:<br><a href="tel:4379815696">437-981-5696</a></p>
-        </div>
-    </div>
-</div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 STEM Works. All rights reserved.</span>
+    <span>Science · Technology · Engineering · Mathematics</span>
+  </div>
+</footer>
 
 <script>
-    // Track how many modals are currently open
-    let openModalCount = 0;
-
-    function openModal(id) {
-        document.getElementById(id).style.display = 'block';
-        openModalCount++;
-        document.body.classList.add('modal-open');
+  /* ---------- Analytics helpers ---------- */
+  function trackBookClick(where){
+    if (typeof gtag === 'function'){
+      gtag('event','book_click',{event_category:'engagement',event_label:where,page_path:window.location.pathname});
     }
+  }
 
-    function closeModal(id) {
-        document.getElementById(id).style.display = 'none';
-        openModalCount = Math.max(0, openModalCount - 1);
-        if (openModalCount === 0) {
-            document.body.classList.remove('modal-open');
-        }
-    }
+  /* ---------- Header shadow + mobile nav ---------- */
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, {passive:true});
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+  }));
 
-    window.onclick = function(e) {
-        document.querySelectorAll('.modal').forEach(m => {
-            if (e.target === m) {
-                m.style.display = 'none';
-                openModalCount = Math.max(0, openModalCount - 1);
-                if (openModalCount === 0) {
-                    document.body.classList.remove('modal-open');
-                }
-            }
-        });
-    };
+  /* ---------- Gallery (same pictures as before) ---------- */
+  const row1 = [
+    '333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png',
+    'Screenshot 2026-01-18 160310.jpg',
+    'Screenshot 2026-01-18 160855.jpg',
+    'Screenshot 2026-06-25 124731.jpg',
+    'Screenshot 2026-06-25 141935.jpg',
+    'Screenshot 2026-04-20 140752.jpg',
+    'Screenshot 2026-06-25 144214.jpg',
+    'Screenshot 2026-06-25 142113.jpg',
+    'Screenshot 2026-01-18 161028.jpg',
+    'Screenshot 2026-06-25 142200.jpg',
+    'Screenshot 2026-04-20 140438.jpg',
+    'ChatGPT Image Jun 25, 2026, 02_40_50 PM.png',
+    'Screenshot 2026-06-25 144030.jpg'
+  ];
+  const row2 = [
+    'Screenshot 2026-06-25 160527.jpg',
+    'Screenshot 2026-06-25 160502.jpg',
+    'Screenshot 2026-06-25 160449.jpg',
+    'Screenshot 2026-06-25 160433.jpg',
+    'Screenshot 2026-06-25 160413.jpg',
+    'Screenshot 2026-06-25 160357.jpg',
+    'Screenshot 2026-06-25 160342.jpg',
+    'Screenshot 2026-06-25 160330.jpg',
+    'Screenshot 2026-06-25 160301.jpg',
+    'Screenshot 2026-06-25 160217.jpg',
+    'Screenshot 2026-06-25 160145.jpg',
+    'Screenshot 2026-06-25 160115.jpg',
+    'Screenshot 2026-06-25 160018.jpg'
+  ];
+  function fillTrack(id, files){
+    const track = document.getElementById(id);
+    const html = files.concat(files).map(f =>
+      '<figure><img loading="lazy" src="' + encodeURI(f) + '" alt="STEM Works workshop photo"></figure>'
+    ).join('');
+    track.innerHTML = html;
+  }
+  fillTrack('track1', row1);
+  fillTrack('track2', row2);
 
-    function trackSignupClick() {
-        if (typeof gtag === 'function') {
-            gtag('event', 'signup_modal_open', {
-                event_category: 'engagement',
-                event_label: 'hero_signup_button',
-                page_path: window.location.pathname
-            });
-        }
-    }
+  /* ---------- Scroll reveal + counters ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const start = performance.now(), dur = 1300;
+        (function tick(now){
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+      });
+      io.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Program pre-select from cards ---------- */
+  document.querySelectorAll('[data-program]').forEach(a => {
+    a.addEventListener('click', () => {
+      const sel = document.getElementById('fProgram');
+      [...sel.options].forEach(o => { if (o.text === a.dataset.program) sel.value = o.value || o.text; });
+      sel.value = a.dataset.program;
+    });
+  });
+
+  /* ---------- Booking form -> prefilled email ---------- */
+  document.getElementById('bookingForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const subject = 'Workshop booking request: ' + v('fOrg') + ' (' + v('fProgram') + ')';
+    const lines = [
+      'Hi STEM Works team,',
+      '',
+      'I would like to book a workshop series for our students.',
+      '',
+      'Name: ' + v('fName'),
+      'School / organization: ' + v('fOrg'),
+      'Email: ' + v('fEmail'),
+      'Phone: ' + (v('fPhone') || 'Not provided'),
+      'Workshop option: ' + v('fProgram'),
+      'Semester: ' + v('fSemester'),
+      'Group size: ' + v('fSize'),
+      'Preferred day: ' + v('fDay'),
+      '',
+      'Anything else: ' + (v('fMsg') || 'None'),
+      '',
+      'Please let me know a good time for a 15-minute call.',
+      '',
+      'Thank you,',
+      v('fName')
+    ];
+    trackBookClick('booking_form_submit');
+    window.location.href = 'mailto:stemworks.toronto@gmail.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+  });
 </script>
-
-<script>
-(function(){
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-
-    /* ── GRID ── */
-    const gridCanvas = document.getElementById('grid');
-    const gridCtx    = gridCanvas.getContext('2d');
-
-    const GRID = 11; /* denser grid */
-
-    function resize() {
-        gridCanvas.width  = window.innerWidth;
-        gridCanvas.height = window.innerHeight;
-        drawGrid();
-    }
-
-    function drawGrid() {
-        gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
-        gridCtx.strokeStyle = 'rgba(56,189,248,0.045)';
-        gridCtx.lineWidth   = 0.5;
-        for (let x = 0; x <= gridCanvas.width + GRID; x += GRID) {
-            gridCtx.beginPath();
-            gridCtx.moveTo(x, 0);
-            gridCtx.lineTo(x, gridCanvas.height);
-            gridCtx.stroke();
-        }
-        for (let y = 0; y <= gridCanvas.height + GRID; y += GRID) {
-            gridCtx.beginPath();
-            gridCtx.moveTo(0, y);
-            gridCtx.lineTo(gridCanvas.width, y);
-            gridCtx.stroke();
-        }
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-})();
-</script>
-
 </body>
 </html>
