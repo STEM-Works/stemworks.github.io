@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STEM Works | Robotics &amp; Engineering Workshops</title>
-<meta name="description" content="STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across the GTA. Weekly workshops for students ages 8 to 18, led by TMU engineering students. Book a six-week series or a year-long program.">
+<meta name="description" content="STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across Ontario. Weekly workshops for students ages 8 to 18, led by TMU engineering students. Seven-week series $2,500, one semester $5,000, full year $10,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,25 +30,27 @@
     --radius:18px;
     --shadow:0 18px 45px rgba(11,107,203,.12);
     --shadow-sm:0 8px 24px rgba(11,107,203,.10);
+    --maxw:1560px;
+    --side:3.5%;
   }
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif;}
   html{scroll-behavior:smooth;}
   body{background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden;}
   img{max-width:100%;display:block;}
   a{color:var(--blue-deep);}
-  section{padding:5.5rem 5%;}
-  .wrap{max-width:1200px;margin:0 auto;}
+  section{padding:5.5rem var(--side);}
+  .wrap{max-width:var(--maxw);margin:0 auto;}
   .eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--pale);border:1px solid var(--line);color:var(--blue-deep);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .9rem;border-radius:999px;}
   .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);}
   .section-title{font-size:2.6rem;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:1rem 0 .75rem;}
-  .section-sub{color:var(--muted);font-size:1.08rem;max-width:720px;}
+  .section-sub{color:var(--muted);font-size:1.08rem;max-width:780px;}
   .center{text-align:center;}
   .center .section-sub{margin:0 auto;}
 
   /* ---------- Header ---------- */
   header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s;}
   header.scrolled{box-shadow:0 6px 24px rgba(11,107,203,.10);}
-  .header-in{max-width:1200px;margin:0 auto;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .header-in{max-width:var(--maxw);margin:0 auto;padding:1rem var(--side);display:flex;justify-content:space-between;align-items:center;gap:1rem;}
   .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);}
   .logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;flex-shrink:0;}
   .logo-text{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;line-height:1;}
@@ -66,15 +68,15 @@
   .nav-toggle span{display:block;width:26px;height:3px;background:var(--ink);border-radius:3px;margin:5px 0;transition:.25s;}
 
   /* ---------- Hero ---------- */
-  .hero{position:relative;padding:5rem 5% 4.5rem;background:
+  .hero{position:relative;padding:5rem var(--side) 4.5rem;background:
     linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),
     linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px),
     linear-gradient(180deg,var(--pale) 0%,var(--white) 100%);
     background-size:44px 44px,44px 44px,100% 100%;}
-  .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;}
-  .hero h1{font-size:3.6rem;font-weight:800;line-height:1.08;letter-spacing:-1px;margin:1.2rem 0 1.1rem;}
+  .hero-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;}
+  .hero h1{font-size:3.9rem;font-weight:800;line-height:1.08;letter-spacing:-1px;margin:1.2rem 0 1.1rem;}
   .hero h1 .grad{background:linear-gradient(90deg,var(--blue-deep),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-  .hero p.lead{color:var(--muted);font-size:1.15rem;max-width:560px;}
+  .hero p.lead{color:var(--muted);font-size:1.18rem;max-width:640px;}
   .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 2.2rem;}
   .trust-row{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;color:var(--muted);font-size:.92rem;font-weight:500;}
   .trust-row strong{color:var(--ink);font-weight:600;}
@@ -90,13 +92,13 @@
   .chip.c2{bottom:26px;right:-20px;}
 
   /* ---------- Stats ---------- */
-  .stats{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.6rem 5%;}
-  .stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+  .stats{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.6rem var(--side);}
+  .stats-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
   .stat .num{font-size:2.5rem;font-weight:800;color:var(--blue-deep);letter-spacing:-.5px;line-height:1;}
   .stat .lbl{color:var(--muted);font-weight:500;margin-top:.45rem;font-size:.98rem;}
 
   /* ---------- Workshop options ---------- */
-  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+  .options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:3rem;}
   .option-card{background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;}
   .option-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
   .option-card.featured{border:2px solid var(--sky);}
@@ -105,7 +107,10 @@
   .badge{position:absolute;top:16px;left:16px;background:var(--blue-deep);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.4rem .85rem;border-radius:999px;}
   .badge.light{background:var(--white);color:var(--blue-deep);}
   .option-body{padding:2rem;display:flex;flex-direction:column;flex:1;}
-  .option-body h3{font-size:1.6rem;font-weight:700;letter-spacing:-.3px;margin-bottom:.6rem;}
+  .option-body h3{font-size:1.5rem;font-weight:700;letter-spacing:-.3px;margin-bottom:.5rem;}
+  .price{display:flex;align-items:baseline;gap:.5rem;margin:.4rem 0 1rem;}
+  .price .amount{font-size:2.3rem;font-weight:800;color:var(--blue-deep);letter-spacing:-.5px;line-height:1;}
+  .price .per{color:var(--muted);font-weight:500;font-size:.95rem;}
   .option-body>p{color:var(--muted);margin-bottom:1.3rem;}
   .feat{list-style:none;margin-bottom:1.5rem;display:grid;gap:.65rem;}
   .feat li{display:flex;gap:.65rem;align-items:flex-start;font-size:1rem;}
@@ -116,12 +121,18 @@
   .best-for{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem;}
   .best-for strong{color:var(--ink);}
 
+  /* ---------- Discount / custom strip ---------- */
+  .custom-strip{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:2rem 2.2rem;}
+  .custom-strip h3{font-size:1.3rem;font-weight:700;margin-bottom:.4rem;}
+  .custom-strip p{color:var(--muted);max-width:900px;}
+  .custom-strip p strong{color:var(--ink);}
+
   /* ---------- Skills strip ---------- */
-  .skills{margin-top:3.2rem;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:2.2rem;}
+  .skills{margin-top:1.8rem;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:2.2rem;box-shadow:var(--shadow-sm);}
   .skills h3{font-size:1.35rem;font-weight:700;margin-bottom:.5rem;}
-  .skills p{color:var(--muted);max-width:760px;}
+  .skills p{color:var(--muted);max-width:860px;}
   .skill-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;}
-  .skill-chips span{background:var(--white);border:1px solid var(--pale-3);color:var(--blue-deep);font-weight:600;font-size:.9rem;padding:.5rem 1rem;border-radius:999px;}
+  .skill-chips span{background:var(--pale);border:1px solid var(--pale-3);color:var(--blue-deep);font-weight:600;font-size:.9rem;padding:.5rem 1rem;border-radius:999px;}
 
   /* ---------- Semesters ---------- */
   #semesters{background:linear-gradient(180deg,var(--white),var(--pale));}
@@ -140,7 +151,7 @@
   .semester-card h3{font-size:1.3rem;font-weight:700;margin:.4rem 0 .6rem;}
   .semester-card p{color:var(--muted);font-size:.99rem;}
   .demo-callout{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--white);border:2px dashed var(--pale-3);border-radius:var(--radius);padding:1.6rem 1.9rem;}
-  .demo-callout p{color:var(--muted);max-width:680px;}
+  .demo-callout p{color:var(--muted);max-width:780px;}
   .demo-callout strong{color:var(--ink);}
 
   /* ---------- Steps ---------- */
@@ -152,7 +163,7 @@
 
   /* ---------- Gallery ---------- */
   #gallery{padding:5.5rem 0;overflow:hidden;background:var(--white);}
-  #gallery .head{padding:0 5%;max-width:1200px;margin:0 auto;}
+  #gallery .head{padding:0 var(--side);max-width:var(--maxw);margin:0 auto;}
   .marquee{overflow:hidden;margin-top:2.6rem;}
   .marquee + .marquee{margin-top:1.1rem;}
   .track{display:flex;gap:1.1rem;width:max-content;animation:scrollLeft 55s linear infinite;padding:0 .55rem;}
@@ -163,15 +174,25 @@
   @keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
   @keyframes scrollRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
 
+  /* ---------- Testimonials ---------- */
+  #testimonials{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .quotes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:3rem;}
+  .quote-card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:2.4rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
+  .quote-mark{font-size:3.4rem;font-weight:800;line-height:.6;color:var(--sky);margin-bottom:1.2rem;}
+  .quote-card blockquote{color:var(--ink);font-size:1.08rem;line-height:1.75;flex:1;}
+  .quote-card blockquote strong{color:var(--blue-deep);}
+  .quote-who{margin-top:1.7rem;padding-top:1.3rem;border-top:1px solid var(--line);}
+  .quote-who b{display:block;font-size:1.05rem;}
+  .quote-who span{color:var(--muted);font-size:.92rem;}
+
   /* ---------- About ---------- */
-  #about{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
   .about-img{border-radius:24px;overflow:hidden;border:6px solid var(--white);box-shadow:var(--shadow);aspect-ratio:4/3;}
   .about-img img{width:100%;height:100%;object-fit:cover;}
   .about-text p{color:var(--muted);margin-bottom:1.1rem;font-size:1.05rem;}
   .about-text p strong{color:var(--ink);}
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem;}
-  .pillar{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:center;}
+  .pillar{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:center;}
   .pillar b{color:var(--blue-deep);display:block;font-size:1.02rem;}
   .pillar small{color:var(--muted);font-size:.85rem;}
 
@@ -179,10 +200,20 @@
   .sponsor-band{background:linear-gradient(135deg,var(--blue-deep),var(--blue) 60%,var(--sky));border-radius:26px;padding:3.2rem;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:2.5rem;align-items:center;box-shadow:var(--shadow);}
   .sponsor-band h2{font-size:2.2rem;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:.9rem;}
   .sponsor-band p{opacity:.95;font-size:1.05rem;margin-bottom:1rem;}
+  .sponsor-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.4rem;}
   .sponsor-band .btn{background:#fff;color:var(--blue-deep);box-shadow:none;}
+  .sponsor-band .btn.outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);}
+  .sponsor-band .btn.outline:hover{border-color:#fff;}
   .sponsor-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:1.7rem;}
   .sponsor-card .big{font-size:2.6rem;font-weight:800;line-height:1;}
   .sponsor-card p{margin:.5rem 0 0;font-size:.98rem;}
+  .our-sponsors{margin-top:3rem;text-align:center;}
+  .our-sponsors h3{font-size:1.6rem;font-weight:800;letter-spacing:-.4px;color:var(--ink);margin-bottom:.6rem;}
+  .our-sponsors p{color:var(--muted);max-width:640px;margin:0 auto 1.8rem;}
+  .sponsor-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+  .sponsor-logo{background:#fff;border:2px dashed var(--line);border-radius:18px;min-height:150px;display:flex;align-items:center;justify-content:center;padding:1.6rem;color:var(--muted);font-weight:700;font-size:1rem;}
+  .sponsor-logo img{max-width:100%;max-height:110px;object-fit:contain;}
+  @media (max-width:760px){.sponsor-logos{grid-template-columns:1fr;}}
 
   /* ---------- Booking ---------- */
   #book{background:linear-gradient(180deg,var(--white),var(--pale));}
@@ -205,7 +236,7 @@
   .contact-card a:hover{text-decoration:underline;}
 
   /* ---------- FAQ ---------- */
-  .faq{max-width:840px;margin:3rem auto 0;display:grid;gap:.9rem;}
+  .faq{max-width:980px;margin:3rem auto 0;display:grid;gap:.9rem;}
   details{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.5rem;box-shadow:var(--shadow-sm);}
   summary{font-weight:600;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
   summary::-webkit-details-marker{display:none;}
@@ -214,15 +245,15 @@
   details p{color:var(--muted);margin-top:.8rem;}
 
   /* ---------- Footer ---------- */
-  footer{background:var(--ink);color:#c7dcee;padding:3.5rem 5% 2rem;}
-  .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;}
+  footer{background:var(--ink);color:#c7dcee;padding:3.5rem var(--side) 2rem;}
+  .footer-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;}
   footer .logo-text{color:#fff;}
-  footer p{font-size:.95rem;margin-top:.9rem;max-width:380px;}
+  footer p{font-size:.95rem;margin-top:.9rem;max-width:420px;}
   footer h4{color:#fff;font-size:1rem;margin-bottom:1rem;}
   footer ul{list-style:none;display:grid;gap:.55rem;}
   footer a{color:#c7dcee;text-decoration:none;font-size:.96rem;}
   footer a:hover{color:var(--sky);}
-  .footer-bottom{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(199,220,238,.18);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.88rem;}
+  .footer-bottom{max-width:var(--maxw);margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(199,220,238,.18);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.88rem;}
 
   /* ---------- Reveal ---------- */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
@@ -234,10 +265,13 @@
   }
 
   /* ---------- Responsive ---------- */
+  @media (max-width:1180px){
+    .options-grid{grid-template-columns:1fr;max-width:720px;margin-left:auto;margin-right:auto;}
+  }
   @media (max-width:1020px){
     .hero-grid{grid-template-columns:1fr;gap:3rem;}
     .hero h1{font-size:3rem;}
-    .options-grid,.about-grid,.book-grid,.sponsor-band{grid-template-columns:1fr;}
+    .about-grid,.book-grid,.sponsor-band,.quotes-grid{grid-template-columns:1fr;}
     .stats-grid{grid-template-columns:repeat(2,1fr);}
     .semester-grid,.steps-grid{grid-template-columns:1fr;}
     .footer-grid{grid-template-columns:1fr 1fr;}
@@ -245,9 +279,10 @@
     .chip.c2{right:10px;}
   }
   @media (max-width:760px){
-    section{padding:4rem 5%;}
+    :root{--side:5%;}
+    section{padding:4rem var(--side);}
     .section-title{font-size:2rem;}
-    .hero{padding:3.2rem 5% 3.5rem;}
+    .hero{padding:3.2rem var(--side) 3.5rem;}
     .hero h1{font-size:2.45rem;}
     nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:flex-start;gap:0;padding:.6rem 5% 1.2rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);}
     nav.main.open{display:flex;}
@@ -283,6 +318,7 @@
       <a href="#workshops">Workshops</a>
       <a href="#semesters">Semesters</a>
       <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
       <a href="#about">About</a>
       <a href="#sponsors">Sponsors</a>
       <a class="btn small" href="#book" onclick="trackBookClick('header')">Book a workshop</a>
@@ -296,7 +332,7 @@
     <div>
       <span class="eyebrow">Science · Technology · Engineering · Mathematics</span>
       <h1>Building the next generation of <span class="grad">engineers</span></h1>
-      <p class="lead">STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across the GTA. Led by TMU engineering students, our weekly workshops get students ages 8 to 18 building, programming, and testing real robots. We bring every kit, laptop, and material with us.</p>
+      <p class="lead">STEM Works brings hands-on robotics and engineering workshops to schools, libraries, and community organizations across Ontario. Led by TMU engineering students, our weekly workshops get students ages 8 to 18 building, programming, and testing real robots. We bring every kit, laptop, and material with us.</p>
       <div class="hero-ctas">
         <a class="btn" href="#book" onclick="trackBookClick('hero')">Book a workshop</a>
         <a class="btn ghost" href="#workshops">See workshop options</a>
@@ -313,11 +349,11 @@
       <div class="frame"><img src="333A0AF5-4A4A-43CF-82B5-8672BF48BE3B.png" alt="Students working on robotics at a STEM Works workshop"></div>
       <div class="chip c1">
         <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <span>500+ students<small>reached across the GTA</small></span>
+        <span>500+ students<small>reached across Ontario</small></span>
       </div>
       <div class="chip c2">
         <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-        <span>Weekly workshops<small>1 hour · up to 20 students</small></span>
+        <span>Weekly workshops<small>1 hour · up to 25 students</small></span>
       </div>
     </div>
   </div>
@@ -328,7 +364,7 @@
   <div class="stats-grid">
     <div class="stat reveal"><div class="num"><span data-count="500">0</span>+</div><div class="lbl">Students reached</div></div>
     <div class="stat reveal"><div class="num">8–18</div><div class="lbl">Student ages</div></div>
-    <div class="stat reveal"><div class="num">20</div><div class="lbl">Max students per workshop</div></div>
+    <div class="stat reveal"><div class="num">25</div><div class="lbl">Students per workshop</div></div>
     <div class="stat reveal"><div class="num">100%</div><div class="lbl">Kits &amp; laptops included</div></div>
   </div>
 </div>
@@ -338,31 +374,56 @@
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Workshop options</span>
-      <h2 class="section-title">Two ways to bring STEM Works to your students</h2>
-      <p class="section-sub">Pick a focused six-week build, or a full year of engineering. Both run weekly, in person at your school, library, or community space, and both include all kits, laptops, materials, and instructors.</p>
+      <h2 class="section-title">Three ways to bring STEM Works to your students</h2>
+      <p class="section-sub">Start with a seven-week series, commit to a full semester, or run engineering all year. Every option runs weekly, in person at your school, library, or community space anywhere in Ontario, with all kits, laptops, materials, and instructors included.</p>
     </div>
 
     <div class="options-grid">
       <article class="option-card reveal">
         <div class="option-img">
-          <img src="Screenshot%202026-01-18%20160855.jpg" alt="Students competing with their robot in the six-week robotics series">
+          <img src="Screenshot%202026-01-18%20160855.jpg" alt="Students competing with their robot in the seven-week robotics series">
           <span class="badge light">Best first run</span>
         </div>
         <div class="option-body">
-          <h3>Six Week Robotics Workshop Series</h3>
-          <p>A focused six-week build. Students receive a game manual, form teams, and design, build, and program a robot for a final competition day, just like a real robotics season in miniature.</p>
+          <h3>Seven Week Robotics Workshop Series</h3>
+          <div class="price"><span class="amount">$2,500</span><span class="per">per series</span></div>
+          <p>A focused seven-week build. Students receive a game manual, form teams, and design, build, and program a robot across seven weekly workshops, ending in a final competition day, just like a real robotics season in miniature.</p>
           <ul class="feat">
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops for six weeks</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops for seven weeks</li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Team robotics challenge with a game manual</li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wiring, electronics, coding, and 3D-printed parts</li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Final competition day to close the series</li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All kits, laptops, and materials included</li>
           </ul>
           <div class="meta-row">
-            <span class="meta">6 weeks</span><span class="meta">1 hour weekly</span><span class="meta">Up to 20 students</span><span class="meta">Ages 8–18</span>
+            <span class="meta">7 weeks</span><span class="meta">1 hour weekly</span><span class="meta">Up to 25 students</span><span class="meta">Ages 8–18</span>
           </div>
           <p class="best-for"><strong>Best for:</strong> trying the program, a term project, or an after-school club.</p>
-          <a class="btn" href="#book" data-program="Six Week Robotics Workshop Series" onclick="trackBookClick('six_week_card')">Book the six-week series</a>
+          <a class="btn" href="#book" data-program="Seven Week Robotics Workshop Series ($2,500)" onclick="trackBookClick('six_week_card')">Book the seven-week series</a>
+        </div>
+      </article>
+
+      <article class="option-card reveal">
+        <div class="option-img">
+          <img src="Screenshot%202026-06-25%20124731.jpg" alt="Students building robots during a semester of STEM Works workshops">
+          <span class="badge light">Fall or Winter</span>
+        </div>
+        <div class="option-body">
+          <h3>Semester Engineering Workshop Series</h3>
+          <div class="price"><span class="amount">$5,000</span><span class="per">per semester</span></div>
+          <p>One full semester of weekly engineering. Students take on a new project each month and build real depth, without committing to the full school year.</p>
+          <ul class="feat">
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops for one semester</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fall (September–December) or Winter (January–June)</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A new engineering project every month</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Competition or showcase to close the semester</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All kits, laptops, and materials included</li>
+          </ul>
+          <div class="meta-row">
+            <span class="meta">One semester</span><span class="meta">1 hour weekly</span><span class="meta">Up to 25 students</span><span class="meta">Ages 8–18</span>
+          </div>
+          <p class="best-for"><strong>Best for:</strong> a full term of STEM, semestered courses, and clubs.</p>
+          <a class="btn" href="#book" data-program="Semester Engineering Workshop Series ($5,000)" onclick="trackBookClick('semester_card')">Book a semester</a>
         </div>
       </article>
 
@@ -373,6 +434,7 @@
         </div>
         <div class="option-body">
           <h3>Year Long Engineering Workshop Series</h3>
+          <div class="price"><span class="amount">$10,000</span><span class="per">per school year</span></div>
           <p>A full school year of engineering. Weekly workshops with a new project each month, growing from line-following robots to robotic arms and quadrupedal walking robots as skills build.</p>
           <ul class="feat">
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly 1-hour workshops across the school year</li>
@@ -382,19 +444,27 @@
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0b6bcb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All kits, laptops, and materials included</li>
           </ul>
           <div class="meta-row">
-            <span class="meta">Full school year</span><span class="meta">1 hour weekly</span><span class="meta">Up to 20 students</span><span class="meta">Ages 8–18</span>
+            <span class="meta">Full school year</span><span class="meta">1 hour weekly</span><span class="meta">Up to 25 students</span><span class="meta">Ages 8–18</span>
           </div>
           <p class="best-for"><strong>Best for:</strong> robotics clubs, SHSM programs, and year-round STEM programming.</p>
-          <a class="btn" href="#book" data-program="Year Long Engineering Workshop Series" onclick="trackBookClick('year_long_card')">Book the year-long series</a>
+          <a class="btn" href="#book" data-program="Year Long Engineering Workshop Series ($10,000)" onclick="trackBookClick('year_long_card')">Book the year-long series</a>
         </div>
       </article>
     </div>
 
+    <div class="custom-strip reveal">
+      <div>
+        <h3>Discounts, one-off days, and custom camps</h3>
+        <p><strong>Nonprofit and charity organizations receive discounted pricing</strong> on every series. We also run <strong>one-off workshop days</strong> and <strong>custom robotics camps</strong> built around your group. Pricing for those varies by group size and program, so email us for a quote.</p>
+      </div>
+      <a class="btn ghost" href="mailto:stemworks.toronto@gmail.com?subject=Discount%2C%20one-off%20day%2C%20or%20custom%20camp%20quote" onclick="trackBookClick('custom_quote')">Email for a quote</a>
+    </div>
+
     <div class="skills reveal">
       <h3>What students build and learn</h3>
-      <p>Every workshop is hands-on. Students work with the same tools engineers use, microcontrollers, motors, sensors, circuits, wiring, and custom 3D-printed parts, and take projects from first sketch to a working robot they can test, break, and improve.</p>
+      <p>Every workshop is hands-on. Students work with the same tools engineers use, microcontrollers, motors, sensors, circuits, wiring, and custom 3D-printed parts, and take projects from first sketch to a working robot they can test, break, and improve. Students also practise <strong>entrepreneurship</strong>: planning a build within a parts budget, making design trade-offs, and pitching their robot to judges on competition day, building innovation and agency along the way.</p>
       <div class="skill-chips">
-        <span>Microcontrollers</span><span>Motors &amp; sensors</span><span>Circuits &amp; wiring</span><span>Coding</span><span>CAD &amp; 3D printing</span><span>Line-following robots</span><span>Robotic arms</span><span>Walking robots</span><span>Teamwork &amp; competition</span>
+        <span>Microcontrollers</span><span>Motors &amp; sensors</span><span>Circuits &amp; wiring</span><span>Coding</span><span>CAD &amp; 3D printing</span><span>Line-following robots</span><span>Robotic arms</span><span>Walking robots</span><span>Teamwork &amp; competition</span><span>Entrepreneurship</span>
       </div>
     </div>
   </div>
@@ -406,13 +476,13 @@
     <div class="center reveal">
       <span class="eyebrow">Semester breakdown</span>
       <h2 class="section-title">Runs on your school year</h2>
-      <p class="section-sub">Start with a six-week demo series any time, or book by semester. The year-long series flows across all three terms, with projects that grow as students do.</p>
+      <p class="section-sub">Book a seven-week series any time, one semester in the fall or winter, or the full year across both. Summer is for camps and custom programs.</p>
     </div>
 
     <div class="timeline reveal" aria-hidden="true">
       <div class="tl-bar">
         <div class="tl-seg fall"><b>Fall semester</b><small>September – December</small></div>
-        <div class="tl-seg winter"><b>Winter / Spring semester</b><small>January – June</small></div>
+        <div class="tl-seg winter"><b>Winter semester</b><small>January – June</small></div>
         <div class="tl-seg summer"><b>Summer</b><small>July – August</small></div>
       </div>
       <div class="tl-months"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
@@ -422,23 +492,23 @@
       <article class="semester-card reveal">
         <div class="when">September – December</div>
         <h3>Fall semester</h3>
-        <p>Foundations first: circuits, wiring, and first robot builds. The perfect window to start a six-week demo series or launch a year-long program with your club or class.</p>
+        <p>Foundations first: circuits, wiring, and first robot builds. Book the fall semester on its own, start a seven-week series, or launch the year-long program.</p>
       </article>
       <article class="semester-card reveal">
         <div class="when">January – June</div>
-        <h3>Winter / Spring semester</h3>
-        <p>Deeper projects each month, sensors, robotic arms, and walking robots, building toward competitions and end-of-year showcases. Our longest and most popular booking window.</p>
+        <h3>Winter semester</h3>
+        <p>Deeper projects each month, sensors, robotic arms, and walking robots, building toward competitions and end-of-year showcases. Our longest booking window.</p>
       </article>
       <article class="semester-card reveal">
         <div class="when">July – August</div>
         <h3>Summer</h3>
-        <p>Camp-style workshops and intensives for summer programs, camps, and community groups. A great way to keep students building through the break.</p>
+        <p>Custom robotics camps and one-off workshop days for summer programs, camps, and community groups. Email us and we will build a program around your group.</p>
       </article>
     </div>
 
     <div class="demo-callout reveal">
-      <p><strong>Not sure yet?</strong> Start with a six-week demo series in any semester. If your students love it, roll straight into the year-long series without missing a beat.</p>
-      <a class="btn ghost" href="#book" data-program="Six Week Robotics Workshop Series" onclick="trackBookClick('demo_callout')">Start with a demo series</a>
+      <p><strong>Not sure yet?</strong> Start with the seven-week series in any semester. If your students love it, roll straight into a semester or the full year without missing a beat.</p>
+      <a class="btn ghost" href="#book" data-program="Seven Week Robotics Workshop Series ($2,500)" onclick="trackBookClick('demo_callout')">Start with seven weeks</a>
     </div>
   </div>
 </section>
@@ -465,7 +535,7 @@
       <div class="step reveal">
         <div class="n">3</div>
         <h3>We bring everything</h3>
-        <p>Our instructors arrive with kits, laptops, and materials and run the weekly workshops at your location. You bring the students, we bring the robots.</p>
+        <p>Our instructors arrive with kits, laptops, and materials and run the weekly workshops at your location, anywhere in Ontario. You bring the students, we bring the robots.</p>
       </div>
     </div>
   </div>
@@ -476,10 +546,38 @@
   <div class="head reveal">
     <span class="eyebrow">Past workshops</span>
     <h2 class="section-title">Students building, testing, competing</h2>
-    <p class="section-sub">A look inside recent STEM Works workshops and events across the GTA.</p>
+    <p class="section-sub">A look inside recent STEM Works workshops and events across Ontario.</p>
   </div>
   <div class="marquee"><div class="track" id="track1"></div></div>
   <div class="marquee"><div class="track reverse" id="track2"></div></div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2 class="section-title">What teachers say about STEM Works</h2>
+    </div>
+    <div class="quotes-grid">
+      <article class="quote-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>I recently invited STEM Works to lead a full day workshop for my ICT SHSM students, and <strong>the experience was fantastic</strong>. From start to finish, their team was approachable, communicative, and professional. They came well prepared with all the necessary materials and resources, and delivered a fun, engaging, and educational experience. My students thoroughly enjoyed every stage of designing, building, and coding their robots, and the final obstacle course race. <strong>I highly recommend STEM Works to any school looking to inspire students in STEM.</strong></blockquote>
+        <div class="quote-who">
+          <b>Mrs. Nair</b>
+          <span>Computer Engineering Teacher &amp; ICT SHSM Coordinator, Pickering High School</span>
+        </div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>The team was <strong>knowledgeable, friendly, flexible, and passionate about robotics</strong>. They were engaging and able to break down the complexities of robotics into easy-to-understand lessons that led to something tangible at the end of each session. When things did not work, they worked alongside our students to troubleshoot, teaching them that it simply meant trying a new approach. <strong>I wholeheartedly recommend STEM Works</strong> for your upcoming robotics program. Their pricing is fair, and they will certainly deliver the level of service you expect.</blockquote>
+        <div class="quote-who">
+          <b>Steve Neal</b>
+          <span>Head of Student Life &amp; High School Principal, St. Jude's Academy</span>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- ================= ABOUT ================= -->
@@ -491,7 +589,7 @@
       <h2 class="section-title">Engineering, learned by building</h2>
       <p><strong>STEM Works</strong> is a nonprofit organization under TMU, run by university engineering students and operating under <a href="https://enactustmu.com" target="_blank" rel="noopener">Enactus TMU</a>. We believe the best way to learn engineering is by building real systems from start to finish.</p>
       <p>Our workshops are developed and led by engineering students who understand both the technical depth and what it feels like to learn these concepts for the first time. Students are encouraged to experiment, ask questions, and learn from failure as part of the engineering process, building <strong>entrepreneurship, innovation, and agency</strong> along the way.</p>
-      <p>We have worked with schools, libraries, and community organizations including TDSB, Toronto Public Library, and WoodGreen, reaching more than 500 students so far.</p>
+      <p>We operate across Ontario and have worked with schools, libraries, and community organizations including TDSB, Toronto Public Library, and WoodGreen, reaching more than 500 students so far.</p>
       <div class="pillars">
         <div class="pillar"><b>Entrepreneurship</b><small>Ideas into real products</small></div>
         <div class="pillar"><b>Innovation</b><small>Design, test, improve</small></div>
@@ -508,12 +606,28 @@
       <div>
         <h2>Sponsor a series, fund a classroom</h2>
         <p>Schools keep telling us they want STEM Works but cannot fund it. Sponsors turn that demand into workshops that are already wanted, already planned, and ready to run.</p>
-        <p>Sponsorship is a charitable donation to TMU through Enactus TMU, with a tax receipt. Sponsors are recognized across our channels and invited to see workshops in action.</p>
-        <a class="btn" href="mailto:stemworks.toronto@gmail.com?subject=Sponsoring%20a%20STEM%20Works%20series" onclick="trackBookClick('sponsor')">Sponsor a series</a>
+        <p>Sponsorship is a charitable donation to TMU through Enactus TMU, with a tax receipt. Sponsors are recognized across our channels and invited to see workshops in action. Download our sponsorship package for options and recognition details.</p>
+        <div class="sponsor-ctas">
+          <a class="btn" href="mailto:stemworks.toronto@gmail.com?subject=Sponsoring%20a%20STEM%20Works%20series" onclick="trackBookClick('sponsor')">Sponsor a series</a>
+          <a class="btn outline" href="STEMWorks_sponsorship_package.pdf" target="_blank" rel="noopener" onclick="trackBookClick('sponsor_package')">View sponsorship package</a>
+        </div>
       </div>
       <div class="sponsor-card">
         <div class="big">10 schools</div>
         <p>have told us they want the program but do not have the funding. Your sponsorship puts a series in one of those classrooms.</p>
+      </div>
+    </div>
+
+    <div class="our-sponsors reveal">
+      <h3>Our Sponsors</h3>
+      <p>Thank you to the sponsors who make these workshops possible for students across Ontario.</p>
+      <div class="sponsor-logos">
+        <!-- Placeholder 1: replace the div below with <div class="sponsor-logo"><img src="sponsor1.png" alt="Sponsor name"></div> -->
+        <div class="sponsor-logo">Your logo here</div>
+        <!-- Placeholder 2: replace the div below with <div class="sponsor-logo"><img src="sponsor2.png" alt="Sponsor name"></div> -->
+        <div class="sponsor-logo">Your logo here</div>
+        <!-- Placeholder 3: replace the div below with <div class="sponsor-logo"><img src="sponsor3.png" alt="Sponsor name"></div> -->
+        <div class="sponsor-logo">Your logo here</div>
       </div>
     </div>
   </div>
@@ -554,8 +668,10 @@
           <div class="field">
             <label for="fProgram">Workshop option</label>
             <select id="fProgram" name="program">
-              <option>Six Week Robotics Workshop Series</option>
-              <option>Year Long Engineering Workshop Series</option>
+              <option>Seven Week Robotics Workshop Series ($2,500)</option>
+              <option>Semester Engineering Workshop Series ($5,000)</option>
+              <option>Year Long Engineering Workshop Series ($10,000)</option>
+              <option>One-off workshop day / custom camp (email quote)</option>
               <option>Not sure yet, help me choose</option>
             </select>
           </div>
@@ -563,8 +679,9 @@
             <label for="fSemester">Semester</label>
             <select id="fSemester" name="semester">
               <option>Fall (September – December)</option>
-              <option>Winter / Spring (January – June)</option>
+              <option>Winter (January – June)</option>
               <option>Summer (July – August)</option>
+              <option>Full school year</option>
               <option>Flexible / soonest available</option>
             </select>
           </div>
@@ -574,8 +691,8 @@
             <label for="fSize">Group size</label>
             <select id="fSize" name="size">
               <option>Up to 10 students</option>
-              <option>11–20 students</option>
-              <option>More than 20 students</option>
+              <option>11–25 students</option>
+              <option>More than 25 students</option>
               <option>Not sure yet</option>
             </select>
           </div>
@@ -589,7 +706,7 @@
         </div>
         <div class="field">
           <label for="fMsg">Anything else we should know?</label>
-          <textarea id="fMsg" name="message" placeholder="Ages of students, club or class, start date you have in mind, funding questions..."></textarea>
+          <textarea id="fMsg" name="message" placeholder="Ages of students, club or class, start date you have in mind, nonprofit or charity discount, funding questions..."></textarea>
         </div>
         <button class="btn" type="submit">Send booking request</button>
         <p class="form-note">This opens your email app with the details filled in, addressed to our team. We reply to set up a 15-minute call.</p>
@@ -600,7 +717,7 @@
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
           <div>
             <h3>Email us</h3>
-            <p><a href="mailto:stemworks.toronto@gmail.com">stemworks.toronto@gmail.com</a><br>For bookings, sponsorship, and partnerships.</p>
+            <p><a href="mailto:stemworks.toronto@gmail.com">stemworks.toronto@gmail.com</a><br>For bookings, discounts, custom camps, and sponsorship.</p>
           </div>
         </div>
         <div class="contact-card">
@@ -621,7 +738,7 @@
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
           <div>
             <h3>Where we run</h3>
-            <p>In person at schools, libraries, and community organizations across the GTA. Based at TMU in downtown Toronto.</p>
+            <p>In person at schools, libraries, and community organizations across Ontario. Based at TMU in downtown Toronto.</p>
           </div>
         </div>
       </div>
@@ -643,7 +760,7 @@
       </details>
       <details>
         <summary>How many students can join?</summary>
-        <p>Up to 20 students per workshop, working in small teams. Have a bigger group? Mention it in the booking form and we will talk through options.</p>
+        <p>Each workshop fits up to 25 students, working in small teams. Have a bigger group? Mention it in the booking form and we will talk through options.</p>
       </details>
       <details>
         <summary>What do we need to provide?</summary>
@@ -651,15 +768,19 @@
       </details>
       <details>
         <summary>How long is each workshop?</summary>
-        <p>One hour, once a week. The six-week series runs for six weekly workshops and ends with a competition day. The year-long series runs weekly across the school year with a new project each month.</p>
+        <p>One hour, once a week. The seven-week series runs for seven weekly workshops and ends with a competition day. The semester series runs weekly for one fall or winter semester, and the year-long series runs weekly across the school year with a new project each month.</p>
       </details>
       <details>
         <summary>When can we start?</summary>
-        <p>Any semester: Fall (September to December), Winter / Spring (January to June), or Summer (July to August). A six-week demo series can start any time of year.</p>
+        <p>Any semester: Fall (September to December), Winter (January to June), or Summer (July to August) for camps and custom programs. A seven-week series can start any time of year.</p>
       </details>
       <details>
         <summary>How much does it cost?</summary>
-        <p>Pricing depends on the series and group size, and sponsored spots are available for groups that cannot fund the program. Book a call and we will walk through the options for your group.</p>
+        <p>The Seven Week Robotics Workshop Series is $2,500, one semester is $5,000, and the full school year is $10,000. Nonprofit and charity organizations receive discounted pricing. One-off workshop days and custom robotics camps are quoted by email, since pricing varies by group size and program. Sponsored spots may also be available for groups that cannot fund the program, so ask us on the booking call.</p>
+      </details>
+      <details>
+        <summary>Where do you operate?</summary>
+        <p>Across Ontario. We run workshops in person at schools, libraries, and community organizations, and we are based at TMU in downtown Toronto.</p>
       </details>
       <details>
         <summary>Can parents register a child directly?</summary>
@@ -679,7 +800,7 @@
         </span>
         <span class="logo-text">STEM <span style="color:var(--sky)">Works</span></span>
       </a>
-      <p>A nonprofit organization under TMU, run by university engineering students and operating under Enactus TMU. Hands-on robotics and engineering workshops for students ages 8 to 18.</p>
+      <p>A nonprofit organization under TMU, run by university engineering students and operating under Enactus TMU. Hands-on robotics and engineering workshops for students ages 8 to 18, across Ontario.</p>
     </div>
     <div>
       <h4>Explore</h4>
@@ -687,6 +808,7 @@
         <li><a href="#workshops">Workshop options</a></li>
         <li><a href="#semesters">Semester breakdown</a></li>
         <li><a href="#gallery">Past workshops</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
         <li><a href="#about">About us</a></li>
         <li><a href="#sponsors">Sponsor a series</a></li>
         <li><a href="#book">Book a workshop</a></li>
@@ -699,6 +821,7 @@
         <li><a href="tel:4379815696">437-981-5696</a></li>
         <li><a href="https://www.instagram.com/stemworks_official/" target="_blank" rel="noopener">Instagram @stemworks_official</a></li>
         <li><a href="https://forms.gle/3txeFZxCSJS6Q9648" target="_blank" rel="noopener">Interest form</a></li>
+        <li><a href="STEMWorks_sponsorship_package.pdf" target="_blank" rel="noopener">Sponsorship package</a></li>
         <li><a href="https://enactustmu.com" target="_blank" rel="noopener">Enactus TMU</a></li>
       </ul>
     </div>
@@ -766,10 +889,9 @@
   ];
   function fillTrack(id, files){
     const track = document.getElementById(id);
-    const html = files.concat(files).map(f =>
+    track.innerHTML = files.concat(files).map(f =>
       '<figure><img loading="lazy" src="' + encodeURI(f) + '" alt="STEM Works workshop photo"></figure>'
     ).join('');
-    track.innerHTML = html;
   }
   fillTrack('track1', row1);
   fillTrack('track2', row2);
@@ -796,9 +918,7 @@
   /* ---------- Program pre-select from cards ---------- */
   document.querySelectorAll('[data-program]').forEach(a => {
     a.addEventListener('click', () => {
-      const sel = document.getElementById('fProgram');
-      [...sel.options].forEach(o => { if (o.text === a.dataset.program) sel.value = o.value || o.text; });
-      sel.value = a.dataset.program;
+      document.getElementById('fProgram').value = a.dataset.program;
     });
   });
 
