@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stemwork.ca/sitemap.xml
